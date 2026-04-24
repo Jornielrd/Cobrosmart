@@ -1,5 +1,9 @@
 /**
  * Motor de cálculos para CobroSmart RD
+ * 
+ * Dos modos de préstamo:
+ * - Cuota Fija (Método Francés): Capital + Interés mezclados en cuota constante
+ * - Rédito (Interés Puro): Solo se paga interés, capital se abona por separado
  */
 
 export interface LoanCalculation {
@@ -19,14 +23,18 @@ export interface AmortizationPeriod {
 
 /**
  * Calcula un préstamo de Cuota Fija (Método Francés / Amortización estándar)
- * @param amount Principal
- * @param annualRate Tasa de interés anual (ej: 0.20 para 20%)
- * @param periods Cantidad de cuotas
- * @param frequency Frecuencia de pago (días entre cuotas)
+ * 
+ * Ejemplo: Préstamo de $10,000 a 5% mensual en 12 cuotas
+ *   calculateFixedLoan(10000, 5, 12)
+ * 
+ * @param amount - Capital del préstamo (ej: 10000)
+ * @param ratePerPeriod - Tasa de interés por periodo en porcentaje (ej: 5 para 5%)
+ * @param periods - Cantidad total de cuotas
+ * @returns Objeto con monto de cuota, interés total, total a pagar y cronograma
  */
 export function calculateFixedLoan(
   amount: number,
-  ratePerPeriod: number, // Tasa ya ajustada al periodo (ej: 5% mensual)
+  ratePerPeriod: number,
   periods: number
 ): LoanCalculation {
   // Fórmula de cuota fija: A = P * [i(1+i)^n] / [(1+i)^n - 1]
@@ -47,9 +55,15 @@ export function calculateFixedLoan(
 
   for (let p = 1; p <= n; p++) {
     const interestPayment = remainingBalance * i;
-    const capitalPayment = installmentAmount - interestPayment;
-    remainingBalance -= capitalPayment;
+    let capitalPayment = installmentAmount - interestPayment;
     
+    // Última cuota: ajustar para eliminar errores de redondeo
+    if (p === n) {
+      capitalPayment = remainingBalance;
+      installmentAmount = capitalPayment + interestPayment;
+    }
+
+    remainingBalance -= capitalPayment;
     totalInterest += interestPayment;
 
     schedule.push({
@@ -61,8 +75,13 @@ export function calculateFixedLoan(
     });
   }
 
+  // Recalcular cuota estándar (sin ajuste de última cuota)
+  const standardInstallment = i === 0 
+    ? amount / n 
+    : (amount * i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+
   return {
-    installmentAmount: Number(installmentAmount.toFixed(2)),
+    installmentAmount: Number(standardInstallment.toFixed(2)),
     totalInterest: Number(totalInterest.toFixed(2)),
     totalToPay: Number((amount + totalInterest).toFixed(2)),
     schedule
@@ -70,7 +89,15 @@ export function calculateFixedLoan(
 }
 
 /**
- * Calcula un préstamo de Rédito (Interés puro)
+ * Calcula la cuota de un préstamo de Rédito (Interés puro)
+ * En este modelo solo se cobra interés. El capital se abona por separado.
+ * 
+ * Ejemplo: Préstamo de $10,000 a 5% mensual
+ *   calculateCreditLoan(10000, 5) → cuota de interés = $500
+ * 
+ * @param amount - Capital actual del préstamo
+ * @param ratePerPeriod - Tasa de interés por periodo en porcentaje (ej: 5 para 5%)
+ * @returns Objeto con el monto de la cuota de interés
  */
 export function calculateCreditLoan(
   amount: number,
@@ -79,5 +106,26 @@ export function calculateCreditLoan(
   const interestOnly = amount * (ratePerPeriod / 100);
   return {
     installmentAmount: Number(interestOnly.toFixed(2))
+  };
+}
+
+/**
+ * Recalcula el interés después de un abono a capital en un préstamo de Rédito
+ * 
+ * @param currentBalance - Balance actual del capital
+ * @param capitalPayment - Abono a capital realizado
+ * @param ratePerPeriod - Tasa de interés por periodo en porcentaje
+ * @returns Nuevo balance y nueva cuota de interés
+ */
+export function recalculateCreditAfterCapitalPayment(
+  currentBalance: number,
+  capitalPayment: number,
+  ratePerPeriod: number
+): { newBalance: number; newInstallment: number } {
+  const newBalance = Math.max(0, currentBalance - capitalPayment);
+  const newInstallment = newBalance * (ratePerPeriod / 100);
+  return {
+    newBalance: Number(newBalance.toFixed(2)),
+    newInstallment: Number(newInstallment.toFixed(2))
   };
 }
