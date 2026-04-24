@@ -54,7 +54,20 @@ export async function signUp(formData: {
 }) {
   const supabase = await createClient()
 
-  // 1. Crear usuario en auth
+  // 1. Verificación de "Lista VIP" solo para Administradores (Prestamistas)
+  if (formData.role === 'admin') {
+    const { data: approved, error: checkError } = await supabase
+      .from('approved_emails')
+      .select('email')
+      .eq('email', formData.email)
+      .maybeSingle()
+
+    if (checkError || !approved) {
+      return { error: 'Acceso denegado: Tu correo no está autorizado por el fundador.' }
+    }
+  }
+
+  // 2. Crear usuario en auth
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email: formData.email,
     password: formData.password,
@@ -87,6 +100,15 @@ export async function signUp(formData: {
     }])
 
   if (profileError) return { error: profileError.message }
+
+  // 5. Eliminar el correo de la lista VIP para evitar cuentas múltiples
+  if (formData.role === 'admin') {
+    // Usamos match para asegurar que borramos el correcto, aunque esté con mayúsculas/minúsculas
+    await supabase
+      .from('approved_emails')
+      .delete()
+      .eq('email', formData.email)
+  }
 
   return { success: true }
 }

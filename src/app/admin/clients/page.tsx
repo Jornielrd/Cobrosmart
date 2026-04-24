@@ -68,7 +68,7 @@ export default async function AdminClients() {
   )
 }
 
-function UsersIcon(props: any) {
+function UsersIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
