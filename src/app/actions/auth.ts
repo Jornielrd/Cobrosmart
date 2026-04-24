@@ -3,7 +3,13 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 
-export async function login(formData: FormData) {
+// Tipo del estado que retorna login, compatible con useActionState
+export type LoginState = { error: string } | null
+
+export async function login(
+  _prevState: LoginState,
+  formData: FormData
+): Promise<LoginState> {
   const supabase = await createClient()
 
   const email = formData.get('email') as string
@@ -20,9 +26,9 @@ export async function login(formData: FormData) {
 
   // Obtener perfil para saber a dónde redirigir
   const { data: { user } } = await supabase.auth.getUser()
-  
+
   if (!user) {
-    return { error: 'No se pudo obtener el usuario' }
+    return { error: 'No se pudo obtener el usuario.' }
   }
 
   const { data: profile } = await supabase
@@ -55,7 +61,7 @@ export async function signUp(formData: {
   })
 
   if (authError) return { error: authError.message }
-  if (!authData.user) return { error: 'No se pudo crear el usuario' }
+  if (!authData.user) return { error: 'No se pudo crear el usuario.' }
 
   let tenantId = formData.tenant_id
 
@@ -94,7 +100,7 @@ export async function signOut() {
 // Helper para obtener el perfil del usuario actual
 export async function getCurrentProfile() {
   const supabase = await createClient()
-  
+
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null
 

@@ -1,14 +1,14 @@
 'use client'
 
 import { useActionState } from 'react'
-import { login } from '@/app/actions/auth'
+import { login, type LoginState } from '@/app/actions/auth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Wallet, ArrowRight, Loader2 } from 'lucide-react'
 
 export default function LoginPage() {
-  const [state, action, isPending] = useActionState(login, null)
+  const [state, action, isPending] = useActionState<LoginState, FormData>(login, null)
 
   return (
     <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background">

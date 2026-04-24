@@ -1,9 +1,18 @@
 import { getCashSessionsByDate } from '@/app/actions/cash'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
 import { AlertCircle, CheckCircle2, Clock } from 'lucide-react'
 
+interface CashSession {
+  id: string
+  start_amount: number
+  expected_end_amount: number
+  actual_end_amount: number | null
+  status: string
+  profiles: { full_name: string } | null
+}
+
 export default async function AdminCashSessions() {
-  const sessions = await getCashSessionsByDate()
+  const sessions = await getCashSessionsByDate() as unknown as CashSession[]
 
   return (
     <div className="space-y-6">

@@ -3,8 +3,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Plus, Filter } from 'lucide-react'
 
+interface LoanWithClient {
+  id: string
+  amount: number
+  interest_rate: number
+  loan_type: string
+  status: string
+  clients: { full_name: string } | null
+}
+
 export default async function AdminLoans() {
-  const loans = await getLoansByTenant()
+  const loans = await getLoansByTenant() as unknown as LoanWithClient[]
 
   return (
     <div className="space-y-6">
