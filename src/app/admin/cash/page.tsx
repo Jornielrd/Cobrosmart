@@ -18,7 +18,7 @@ export default async function AdminCashSessions() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Pit Stop (Caja Fuerte)</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Cierre de Caja</h1>
           <p className="text-muted-foreground mt-1">Monitoreo de cuadres de caja y alertas de telemetría.</p>
         </div>
       </div>
@@ -44,7 +44,7 @@ export default async function AdminCashSessions() {
                       </span>
                     ) : isDiscrepancy ? (
                       <span className="flex items-center text-destructive bg-destructive/10 px-2 py-1 rounded-full">
-                        <AlertCircle size={14} className="mr-1" /> Avería Detectada
+                        <AlertCircle size={14} className="mr-1" /> Descuadre Detectado
                       </span>
                     ) : (
                       <span className="flex items-center text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">

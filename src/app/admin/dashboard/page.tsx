@@ -93,12 +93,12 @@ export default async function AdminDashboard() {
         {/* Metric 4 - Alertas */}
         <Card className="bg-destructive/10 border-destructive/20 relative overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-destructive">Averías (Pit Stop)</CardTitle>
+            <CardTitle className="text-sm font-medium text-destructive">Descuadres de Caja</CardTitle>
             <AlertTriangle className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-destructive">0</div>
-            <p className="text-xs text-destructive/80 mt-1">Descuadres detectados hoy</p>
+            <p className="text-xs text-destructive/80 mt-1">Alertas en sesión actual</p>
           </CardContent>
         </Card>
       </div>

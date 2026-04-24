@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <NavItem href="/admin/dashboard" icon={<LayoutDashboard size={20} />} label="Dashboard" />
             <NavItem href="/admin/clients" icon={<Users size={20} />} label="Clientes" />
             <NavItem href="/admin/loans" icon={<CreditCard size={20} />} label="Préstamos" />
-            <NavItem href="/admin/cash" icon={<DollarSign size={20} />} label="Pit Stop (Caja)" />
+            <NavItem href="/admin/cash" icon={<DollarSign size={20} />} label="Cierre de Caja" />
           </nav>
         </div>
 
