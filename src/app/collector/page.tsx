@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { MapPin, Phone, CheckCircle2, XCircle } from 'lucide-react'
+import { openCashSession } from '@/app/actions/cash'
 
 // Tipo explícito para evitar el error de Supabase que infiere clients como array
 interface LoanWithClient {
@@ -55,11 +56,7 @@ export default async function CollectorDashboard() {
           <h2 className="text-2xl font-bold mb-2">Caja Cerrada</h2>
           <p className="text-muted-foreground">Abre tu sesión de caja para empezar a cobrar tu ruta.</p>
         </div>
-        <form action={async () => {
-          'use server'
-          const { openCashSession } = await import('@/app/actions/cash')
-          await openCashSession(0)
-        }} className="w-full">
+        <form action={openCashSession.bind(null, 0)} className="w-full">
           <Button type="submit" className="w-full text-lg h-14 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
             Abrir Sesión de Caja
           </Button>

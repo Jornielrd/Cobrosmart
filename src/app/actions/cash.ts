@@ -25,12 +25,16 @@ export async function openCashSession(startAmount: number) {
   const { supabase, user, profile } = await getAuthenticatedProfile()
 
   // Verificar que no haya una sesión abierta
-  const { data: existingSession } = await supabase
+  const { data: existingSession, error: checkError } = await supabase
     .from('cash_sessions')
     .select('id')
     .eq('collector_id', user.id)
     .eq('status', 'open')
-    .single()
+    .maybeSingle()
+
+  if (checkError) {
+    throw new Error('Error al verificar sesión: ' + checkError.message)
+  }
 
   if (existingSession) {
     throw new Error('Ya tienes una sesión de caja abierta. Ciérrala primero.')
@@ -57,12 +61,14 @@ export async function closeCashSession(sessionId: string, actualAmount: number) 
   const { supabase, profile } = await getAuthenticatedProfile()
 
   // Verificar que la sesión pertenece al tenant
-  const { data: session } = await supabase
+  const { data: session, error: findError } = await supabase
     .from('cash_sessions')
     .select('expected_end_amount, tenant_id')
     .eq('id', sessionId)
     .eq('tenant_id', profile.tenant_id)
-    .single()
+    .maybeSingle()
+
+  if (findError) throw new Error(findError.message)
 
   if (!session) throw new Error('Sesión no encontrada')
 
@@ -101,7 +107,7 @@ export async function getOpenCashSession() {
     .select('*')
     .eq('collector_id', user.id)
     .eq('status', 'open')
-    .single()
+    .maybeSingle()
 
   return data
 }
