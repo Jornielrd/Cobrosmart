@@ -1,54 +1,53 @@
-import * as React from "react"
+import * as React from 'react'
+import { Slot } from '@radix-ui/react-slot'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'default' | 'outline' | 'ghost' | 'destructive'
-  size?: 'default' | 'sm' | 'lg' | 'icon'
+const buttonVariants = cva(
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  {
+    variants: {
+      variant: {
+        default: 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm',
+        destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',
+        outline: 'border border-gray-300 bg-white hover:bg-gray-50 text-gray-700',
+        secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200',
+        ghost: 'hover:bg-gray-100 text-gray-700',
+        link: 'text-blue-600 underline-offset-4 hover:underline',
+        success: 'bg-green-600 text-white hover:bg-green-700 shadow-sm',
+      },
+      size: {
+        default: 'h-10 px-4 py-2',
+        sm: 'h-9 rounded-md px-3',
+        lg: 'h-11 rounded-lg px-8 text-base',
+        icon: 'h-10 w-10',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
+    },
+  }
+)
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className = "", variant = "default", size = "default", ...props }, ref) => {
-    
-    let variantStyles = ""
-    switch (variant) {
-      case 'default':
-        variantStyles = "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm"
-        break
-      case 'outline':
-        variantStyles = "border border-border bg-transparent hover:bg-accent hover:text-accent-foreground"
-        break
-      case 'ghost':
-        variantStyles = "hover:bg-accent hover:text-accent-foreground"
-        break
-      case 'destructive':
-        variantStyles = "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm"
-        break
-    }
-
-    let sizeStyles = ""
-    switch (size) {
-      case 'default':
-        sizeStyles = "h-10 px-4 py-2"
-        break
-      case 'sm':
-        sizeStyles = "h-9 rounded-md px-3"
-        break
-      case 'lg':
-        sizeStyles = "h-11 rounded-md px-8"
-        break
-      case 'icon':
-        sizeStyles = "h-10 w-10"
-        break
-    }
-
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : 'button'
     return (
-      <button
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
-        className={`inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ${variantStyles} ${sizeStyles} ${className}`}
         {...props}
       />
     )
   }
 )
-Button.displayName = "Button"
+Button.displayName = 'Button'
 
-export { Button }
+export { Button, buttonVariants }
