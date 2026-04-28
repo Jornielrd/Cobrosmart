@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CobroSmart
 
-## Getting Started
+Plataforma SaaS multi-inquilino para la gestión de préstamos y cobros, orientada a prestamistas independientes y pequeñas financieras en República Dominicana.
 
-First, run the development server:
+## Stack Tecnológico
+
+- **Frontend**: React 19 + TypeScript + Vite
+- **UI**: Tailwind CSS v4 + shadcn/ui (Radix UI)
+- **Backend/DB**: Supabase (PostgreSQL + Auth + Storage)
+- **Testing**: Vitest + React Testing Library
+- **Despliegue**: Vercel
+
+## Inicio Rápido
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus credenciales de Supabase
+
+# Desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build
+npm run build
+
+# Tests
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura del Proyecto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── components/
+│   ├── ui/          # Componentes base (Button, Input, Card, etc.)
+│   ├── layout/      # Layouts y navegación
+│   └── shared/      # Componentes compartidos
+├── contexts/        # React Context (Auth)
+├── hooks/           # Custom hooks
+├── lib/             # Supabase client, utilidades
+├── pages/           # Páginas de la app
+│   ├── admin/       # Panel administrador
+│   ├── cobrador/    # Interfaz cobrador (mobile-first)
+│   └── superadmin/  # Gestión de tenants
+├── router/          # Configuración de rutas
+├── tests/           # Tests unitarios
+├── types/           # Tipos TypeScript
+└── utils/           # Lógica de negocio
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Roles
 
-## Learn More
+| Rol | Acceso |
+|-----|--------|
+| **Super Admin** | Todo: gestión de tenants, usuarios, datos de todos los negocios |
+| **Admin** | Dashboard, clientes, préstamos, caja, configuración de su negocio |
+| **Cobrador** | Registro de pagos, sesión de caja, clientes asignados |
 
-To learn more about Next.js, take a look at the following resources:
+## Base de Datos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+10 tablas con Row Level Security (RLS) para aislamiento por tenant:
+`tenants`, `profiles`, `clients`, `loans`, `payment_schedules`, `payments`, `cash_sessions`, `cash_transactions`, `guarantees`, `audit_log`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Variables de Entorno
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=tu-anon-key
+```
