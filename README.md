@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CobroSmart RD 🇩🇴
 
-## Getting Started
+Plataforma SaaS Premium para la gestión de préstamos y cobros a domicilio. Diseñada para prestamistas independientes y agencias que buscan profesionalizar su operación con costo $0 de infraestructura.
 
-First, run the development server:
+## 🚀 Inicio Rápido
 
+### 1. Requisitos
+- Node.js 20+
+- Cuenta en [Supabase](https://supabase.com)
+- Cuenta en [Vercel](https://vercel.com)
+
+### 2. Instalación Local
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Jornielrd/Cobrosmart.git
+cd Cobrosmart
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Base de Datos
+Ejecuta los scripts en `supabase/migrations/` en el SQL Editor de tu proyecto de Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Ejecutar
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛡️ Lista VIP (Seguridad)
+Para autorizar a un nuevo prestamista (Administrador), debes insertar su correo manualmente en la tabla `approved_emails`:
+```sql
+INSERT INTO approved_emails (email) VALUES ('correo@ejemplo.com');
+```
 
-## Learn More
+## 🏗️ Estructura del Proyecto
+- **Frontend**: Next.js 16 + Tailwind CSS 4.
+- **Backend**: Supabase (PostgreSQL + RLS + Auth).
+- **Lógica**: Server Actions para máxima seguridad y velocidad.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 Licencia
+Privado - Propiedad de Jornielrd.
